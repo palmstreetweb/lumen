@@ -9,19 +9,20 @@ export const contentType = "image/png";
 
 export default function AppleIcon() {
   const initial = business.name.charAt(0) || "S";
+  const { accent, onAccent } = business.brand;
 
   return new ImageResponse(
     (
       <div
         style={{
           fontSize: 110,
-          background: "#2563EB", // Royal Blue
+          background: accent,
           width: "100%",
           height: "100%",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          color: "#FFFFFF",
+          color: onAccent,
           fontWeight: "bold",
           fontFamily: "sans-serif",
           borderRadius: "22%",

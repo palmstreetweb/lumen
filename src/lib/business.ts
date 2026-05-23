@@ -4,6 +4,19 @@ export interface SocialLink {
   href: string;
 }
 
+export interface BrandPalette {
+  /** Primary brand color used for icon backgrounds and OG accents */
+  accent: string;
+  /** Foreground text/glyph color on the brand background */
+  onAccent: string;
+  /** Page background for OG cards */
+  bg: string;
+  /** Primary text on OG cards */
+  ink: string;
+  /** Secondary text on OG cards */
+  inkMuted: string;
+}
+
 export interface BusinessDetails {
   name: string;
   tagline: string;
@@ -12,6 +25,7 @@ export interface BusinessDetails {
   address: string;
   url: string;
   socials: SocialLink[];
+  brand: BrandPalette;
 }
 
 export const business: BusinessDetails = {
@@ -25,5 +39,12 @@ export const business: BusinessDetails = {
     { name: "Instagram", href: "https://instagram.com/starter" },
     { name: "LinkedIn", href: "https://linkedin.com/company/starter" },
     { name: "X", href: "https://x.com/starter" },
-  ]
+  ],
+  brand: {
+    accent: "#2563EB",
+    onAccent: "#FFFFFF",
+    bg: "#FFFFFF",
+    ink: "#111827",
+    inkMuted: "#4B5563",
+  },
 };

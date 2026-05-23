@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
 import { business } from "@/lib/business";
-import { content } from "@/lib/content";
 
 export const alt = business.name;
 export const size = {
@@ -11,11 +10,13 @@ export const size = {
 export const contentType = "image/png";
 
 export default async function Image() {
+  const { accent, bg, ink, inkMuted } = business.brand;
+
   return new ImageResponse(
     (
       <div
         style={{
-          background: "#FFFFFF",
+          background: bg,
           width: "100%",
           height: "100%",
           display: "flex",
@@ -23,12 +24,11 @@ export default async function Image() {
           alignItems: "flex-start",
           justifyContent: "space-between",
           padding: "80px",
-          color: "#111827",
+          color: ink,
           fontFamily: "sans-serif",
           position: "relative",
         }}
       >
-        {/* Accent Bar */}
         <div
           style={{
             position: "absolute",
@@ -36,11 +36,10 @@ export default async function Image() {
             left: 0,
             width: "100%",
             height: "16px",
-            background: "#2563EB", // Royal Blue accent
+            background: accent,
           }}
         />
 
-        {/* Brand Logo / Name */}
         <div
           style={{
             fontSize: 40,
@@ -54,7 +53,7 @@ export default async function Image() {
             style={{
               width: "20px",
               height: "20px",
-              backgroundColor: "#2563EB",
+              backgroundColor: accent,
               borderRadius: "50%",
               marginRight: "16px",
             }}
@@ -62,7 +61,6 @@ export default async function Image() {
           {business.name}
         </div>
 
-        {/* Content Block */}
         <div
           style={{
             display: "flex",
@@ -78,7 +76,7 @@ export default async function Image() {
               fontWeight: "bold",
               lineHeight: 1.2,
               marginBottom: "24px",
-              color: "#111827",
+              color: ink,
             }}
           >
             {business.tagline}
@@ -86,18 +84,17 @@ export default async function Image() {
           <div
             style={{
               fontSize: 22,
-              color: "#4B5563",
+              color: inkMuted,
               display: "flex",
               alignItems: "center",
             }}
           >
             <span>{business.email}</span>
             <span style={{ margin: "0 12px" }}>•</span>
-            <span>Design Template Starter</span>
+            <span>{new URL(business.url).hostname}</span>
           </div>
         </div>
 
-        {/* Dynamic Graphic Accent */}
         <div
           style={{
             position: "absolute",
@@ -106,7 +103,7 @@ export default async function Image() {
             width: "48px",
             height: "48px",
             borderRadius: "50%",
-            border: "8px solid #2563EB",
+            border: `8px solid ${accent}`,
           }}
         />
       </div>
