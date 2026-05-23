@@ -36,3 +36,13 @@ Welcome to the Next.js `_starter` template scaffold! If you are an AI coding age
   - Buttons and link elements must have a minimum tap target height of `48px`.
   - Use semantic HTML tags (`<header>`, `<main>`, `<section>`, `<footer>`, `<summary>`, `<details>`).
   - Text overlays on top of background images must incorporate dark scrim overlays (e.g. `bg-black/40` or gradient overlays) to keep text readable.
+
+### 6. Motion & Animation
+- The `motion` package (formerly Framer Motion) is installed and ready to use. Import from `motion/react` — NOT from `framer-motion`.
+- Generic primitives live in `src/components/motion/`:
+  - `<Reveal>` — in-view fade/slide-up wrapper.
+  - `<Stagger>` + `<StaggerItem>` — orchestrated child reveals for lists/grids.
+  - These are a **floor, not a ceiling**. They exist so motion is always available — they are NOT meant to be sprinkled across every section as your motion design.
+- **Each build MUST author bespoke, theme-specific motion.** Do not just wrap everything in `<Reveal>`. A spa template should feel different from a SaaS template from a brutalist portfolio. Choose easing curves, durations, transforms, and choreography that reinforce the brand. Use the Motion primitives directly (`motion.div`, `whileHover`, `whileInView`, `useScroll`, layout animations, etc.) for anything beyond the trivial reveal case.
+- **Respect reduced motion.** All primitives call `useReducedMotion()` and short-circuit animation. When you author bespoke motion, do the same — guard with `useReducedMotion()` or wrap subtrees in `<MotionConfig reducedMotion="user">`. The `prefers-reduced-motion` media query in `globals.css` also disables CSS-keyframe animations globally.
+- Mark any component using Motion with `"use client"`. Server components cannot use Motion hooks or `whileInView`.
