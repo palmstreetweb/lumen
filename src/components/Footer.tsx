@@ -1,35 +1,35 @@
 import { business } from "@/lib/business";
-import { content } from "@/lib/content";
+import { footerContent, navLinks } from "@/lib/content";
+import Logo from "./Logo";
 
 export default function Footer() {
-  const { copyright, links } = content.footer;
+  const utmSource = business.name.toLowerCase().replace(/\s+/g, "-");
 
   return (
-    <footer className="bg-bg-section/60 border-t border-bg-section py-16 px-6">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-12">
-        {/* Left Column: Brand details */}
-        <div className="max-w-md">
-          <span className="font-sans text-xl font-bold tracking-wider text-ink block mb-4">
-            {business.name}
-          </span>
-          <p className="font-sans text-sm text-ink-muted leading-relaxed">
+    <footer className="bg-bg-deep text-bg px-6 lg:px-10 pt-20 pb-10 border-t border-rule">
+      <div className="max-w-[1400px] mx-auto">
+        {/* Large editorial wordmark */}
+        <div className="mb-16 border-b border-bg/15 pb-12">
+          <Logo
+            className="text-[clamp(4rem,15vw,12rem)] text-bg leading-none"
+            showDot
+          />
+          <p className="mt-6 font-serif italic text-xl md:text-2xl text-bg/70 max-w-xl">
             {business.tagline}
           </p>
         </div>
 
-        {/* Right Column: Links and Socials */}
-        <div className="flex flex-col sm:flex-row gap-12 lg:gap-24">
-          {/* Navigation Links */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
           <div>
-            <h4 className="font-sans text-xs font-semibold tracking-wider text-ink-muted uppercase mb-4">
-              Explore
+            <h4 className="font-mono text-[10px] tracking-[0.2em] uppercase text-bg/60 mb-4">
+              The Journal
             </h4>
             <ul className="space-y-3">
-              {content.nav.links.map((link) => (
+              {navLinks.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="font-sans text-sm text-ink-muted hover:text-accent transition-colors"
+                    className="font-sans text-sm text-bg/80 hover:text-accent transition-colors"
                   >
                     {link.name}
                   </a>
@@ -38,54 +38,81 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Social Links */}
           <div>
-            <h4 className="font-sans text-xs font-semibold tracking-wider text-ink-muted uppercase mb-4">
-              Connect
+            <h4 className="font-mono text-[10px] tracking-[0.2em] uppercase text-bg/60 mb-4">
+              Elsewhere
             </h4>
             <ul className="space-y-3">
-              {business.socials.map((social) => (
-                <li key={social.name}>
+              {business.socials.map((s) => (
+                <li key={s.name}>
                   <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-sans text-sm text-ink-muted hover:text-accent transition-colors"
+                    href={s.href}
+                    target={s.href.startsWith("http") ? "_blank" : undefined}
+                    rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="font-sans text-sm text-bg/80 hover:text-accent transition-colors"
                   >
-                    {social.name}
+                    {s.name}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
-        </div>
-      </div>
 
-      {/* Bottom bar */}
-      <div className="max-w-7xl mx-auto border-t border-bg-section mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="font-sans text-xs text-ink-muted">
-          {copyright}
-        </p>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          {links.map((link) => (
+          <div>
+            <h4 className="font-mono text-[10px] tracking-[0.2em] uppercase text-bg/60 mb-4">
+              The Desk
+            </h4>
+            <ul className="space-y-3">
+              <li>
+                <a
+                  href={`mailto:${business.email}`}
+                  className="font-sans text-sm text-bg/80 hover:text-accent transition-colors"
+                >
+                  {business.email}
+                </a>
+              </li>
+              <li className="font-sans text-sm text-bg/60">{business.phone}</li>
+              <li className="font-sans text-sm text-bg/60">{business.address}</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-mono text-[10px] tracking-[0.2em] uppercase text-bg/60 mb-4">
+              Colophon
+            </h4>
+            <ul className="space-y-3">
+              <li className="font-sans text-sm text-bg/80">
+                Set in Fraunces &amp; Inter
+              </li>
+              <li className="font-sans text-sm text-bg/80">Printed on uncoated stock</li>
+              <li className="font-sans text-sm text-bg/80">Lafayette Street, NY</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-16 pt-8 border-t border-bg/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-bg/50">
+            {footerContent.copyright}
+          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {footerContent.links.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className="font-mono text-[11px] tracking-[0.18em] uppercase text-bg/50 hover:text-accent transition-colors"
+              >
+                {link.name}
+              </a>
+            ))}
             <a
-              key={link.name}
-              href={link.href}
-              className="font-sans text-xs text-ink-muted hover:text-accent transition-colors"
+              href={`https://palmstreetweb.design?utm_source=${encodeURIComponent(utmSource)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[11px] tracking-[0.18em] uppercase text-bg/50 hover:text-accent transition-colors"
             >
-              {link.name}
+              Website by Palm Street Web ↗
             </a>
-          ))}
-          <a
-            href={`https://palmstreetweb.design?utm_source=${encodeURIComponent(
-              business.name.toLowerCase().replace(/\s+/g, "-")
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-sans text-xs text-ink-muted hover:text-accent transition-colors"
-          >
-            Website by Palm Street Web ↗
-          </a>
+          </div>
         </div>
       </div>
     </footer>

@@ -10,40 +10,31 @@ export interface ImageRef {
   alt: string;
 }
 
-export interface HeroContent {
+export interface Story {
+  slug: string;
   kicker: string;
-  headline: string;
-  ctaText: string;
-  ctaHref: string;
-  image: ImageRef;
-}
-
-export interface AboutContent {
-  heading: string;
-  body: string;
-  ctaText: string;
-  ctaHref: string;
-  image: ImageRef;
-}
-
-export interface GalleryItem {
   title: string;
-  description: string;
+  dek: string;
+  readTime: string;
   image: ImageRef;
-  link: string;
 }
 
-export interface GalleryContent {
-  heading: string;
-  items: GalleryItem[];
+export interface Issue {
+  number: string;
+  season: string;
+  theme: string;
+  cover: ImageRef;
 }
 
-export interface CtaContent {
-  heading: string;
-  body: string;
-  ctaText: string;
-  ctaHref: string;
-  backgroundImage: ImageRef;
+export interface Contributor {
+  slug: string;
+  name: string;
+  role: string;
+  city: string;
+  bio: string;
+  longBio: string[];
+  selectedWork: { title: string; venue: string; year: string }[];
+  image: ImageRef;
 }
 
 export interface FaqItem {
@@ -51,141 +42,240 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface FaqContent {
-  heading: string;
-  items: FaqItem[];
+export interface Interest {
+  value: string;
+  label: string;
 }
 
-export interface FooterContent {
-  copyright: string;
-  links: NavLink[];
-}
+export const interests: Interest[] = [
+  { value: "all", label: "Everything Lumen publishes" },
+  { value: "essays", label: "Long-form essays only" },
+  { value: "interviews", label: "Interviews with practitioners" },
+  { value: "studio-notes", label: "Studio notes & process" },
+  { value: "issues", label: "New issue announcements" },
+];
 
-export interface SeoMetadata {
-  title: string;
-  description: string;
-  ogImage: string;
-}
+export const navLinks: NavLink[] = [
+  { name: "Stories", href: "#stories" },
+  { name: "Issues", href: "#issues" },
+  { name: "Contributors", href: "#contributors" },
+  { name: "Masthead", href: "#masthead" },
+];
 
-export interface SiteContent {
-  nav: {
-    links: NavLink[];
-    cta: NavLink;
-  };
-  hero: HeroContent;
-  about: AboutContent;
-  gallery: GalleryContent;
-  cta: CtaContent;
-  faq: FaqContent;
-  footer: FooterContent;
-  metadata: SeoMetadata;
-}
+export const heroContent = {
+  issueLabel: "Issue Four · Spring 2026",
+  theme: "Restraint",
+  lede: "An independent quarterly published from a small room on Lafayette Street — printed slowly, mailed worldwide, written by practitioners.",
+  ctaPrimary: { text: "Read Issue Four", href: "#stories" },
+  ctaSecondary: { text: "Order in Print — $24", href: "#subscribe" },
+  image: {
+    src: "/images/hero.jpg",
+    alt: "An editor sketching layout marks across an open spread on a warm wooden desk.",
+  } as ImageRef,
+};
 
-export const content: SiteContent = {
-  nav: {
-    links: [
-      { name: "About", href: "#about" },
-      { name: "Services", href: "#services" },
-      { name: "FAQ", href: "#faq" },
-    ],
-    cta: { name: "Get Started", href: "#contact" }
-  },
+export const editorsNote = {
+  attribution: "From the Editor — Elena Soto",
+  body: "Restraint is not the absence of intent. It is the discipline of leaving the room before the room is finished — the trust that less, held longer, accumulates into more. This issue is for the practitioners we couldn't stop thinking about: the ones whose work whispers in a culture that shouts.",
+  signoff: "Welcome to Issue Four.",
+};
 
-  hero: {
-    kicker: "Welcome to Starter Co",
-    headline: "Simplify template design and build with confidence",
-    ctaText: "Get Started Today",
-    ctaHref: "#contact",
+export const stories: Story[] = [
+  {
+    slug: "atelier-of-quiet-things",
+    kicker: "Profile",
+    title: "The Atelier of Quiet Things",
+    dek: "Inside a Mexico City studio where every commission begins with a six-week pause — and why the work, when it arrives, is invariably correct.",
+    readTime: "18 min",
     image: {
-      src: "/images/hero.jpg",
-      alt: "A focused woman sketching ideas on a notepad in a sunlit room."
-    }
+      src: "/images/gallery-01.jpg",
+      alt: "A craftsperson in a workshop apron threading a delicate seam by hand.",
+    },
   },
-
-  about: {
-    heading: "We build for performance and modular design",
-    body: "This template serves as a clean, production-grade foundation. By isolating copywriting and brand details from the layout structure, you can launch custom sites in minutes without wading through complex CSS class clusters.",
-    ctaText: "Learn More",
-    ctaHref: "#services",
+  {
+    slug: "twelve-letters-yves-rouvier",
+    kicker: "Conversation",
+    title: "Twelve Letters with Yves Rouvier",
+    dek: "An exchange spanning fourteen months on what a typeface owes its reader, conducted entirely by handwritten post.",
+    readTime: "32 min",
+    image: {
+      src: "/images/gallery-02.jpg",
+      alt: "A designer mid-presentation, gesturing toward an unseen audience in a sunlit studio.",
+    },
+  },
+  {
+    slug: "color-of-a-long-tuesday",
+    kicker: "Essay",
+    title: "The Color of a Long Tuesday",
+    dek: "On the small, recurring decisions that quietly make a room — and on the danger of mistaking taste for memory.",
+    readTime: "14 min",
+    image: {
+      src: "/images/gallery-03.jpg",
+      alt: "A close collaboration over a laptop and printed material on a warm desk surface.",
+    },
+  },
+  {
+    slug: "rooms-without-edges",
+    kicker: "Notebook",
+    title: "Rooms Without Edges",
+    dek: "Field notes from three Tokyo apartments where the architecture refuses to declare itself.",
+    readTime: "9 min",
     image: {
       src: "/images/about.jpg",
-      alt: "A sunlit workspace containing green plants and a warm cup of coffee."
-    }
+      alt: "A sunlit corner workspace with plants, ceramics, and a still cup of coffee.",
+    },
   },
+];
 
-  gallery: {
-    heading: "Our Key Offerings",
-    items: [
-      {
-        title: "Modular Layouts",
-        description: "Fully theme-agnostic section blocks that shift to fit any visual style guide.",
-        image: {
-          src: "/images/gallery-01.jpg",
-          alt: "Close up portrait of a team member working in a craft apron."
-        },
-        link: "#services"
-      },
-      {
-        title: "SEO Best Practices",
-        description: "Pre-configured sitemaps, semantic tags, JSON-LD schemas, and dynamic OG metadata.",
-        image: {
-          src: "/images/gallery-02.jpg",
-          alt: "A confident designer speaking during a client presentation."
-        },
-        link: "#services"
-      },
-      {
-        title: "Tailwind CSS v4",
-        description: "CSS-variable-based token systems configured directly within globals.css.",
-        image: {
-          src: "/images/gallery-03.jpg",
-          alt: "A professional collaborating with a client on a laptop screen."
-        },
-        link: "#services"
-      }
-    ]
+export const issues: Issue[] = [
+  {
+    number: "IV",
+    season: "Spring 2026",
+    theme: "Restraint",
+    cover: {
+      src: "/images/about.jpg",
+      alt: "Issue Four cover — a quiet workspace photograph in warm light.",
+    },
   },
-
-  cta: {
-    heading: "Ready to launch your project?",
-    body: "Start building on top of a production-tested Next.js foundation. No placeholders, no empty states, no boilerplate cleanups.",
-    ctaText: "Get in Touch",
-    ctaHref: "#contact",
-    backgroundImage: {
+  {
+    number: "III",
+    season: "Winter 2025",
+    theme: "Repair",
+    cover: {
       src: "/images/cta.jpg",
-      alt: "Hands holding a coffee cup next to a keyboard on a wooden table."
-    }
+      alt: "Issue Three cover — hands resting beside a keyboard and coffee.",
+    },
   },
-
-  faq: {
-    heading: "Frequently Asked Questions",
-    items: [
-      {
-        question: "How do I change the theme colors?",
-        answer: "Navigate to src/app/globals.css and edit the CSS custom variables defined under :root. These variables map directly to the @theme config block in Tailwind CSS v4."
-      },
-      {
-        question: "How do I update the copy and links?",
-        answer: "All copy, navigation items, image links, and FAQ answers are managed in src/lib/content.ts and src/lib/business.ts. Changing them there updates the entire website instantly."
-      },
-      {
-        question: "Is this template fully accessible?",
-        answer: "Yes. The navigation menus, accordion blocks, headings, buttons, and visual overlays follow strict W3C WAI-ARIA and WCAG AA requirements, including keyboard traps and scroll locking."
-      }
-    ]
+  {
+    number: "II",
+    season: "Autumn 2025",
+    theme: "Slowness",
+    cover: {
+      src: "/images/gallery-01.jpg",
+      alt: "Issue Two cover — a craftsperson in apron sewing by hand.",
+    },
   },
-
-  footer: {
-    copyright: `© ${new Date().getFullYear()} ${business.name}. All rights reserved.`,
-    links: [
-      { name: "Privacy Policy", href: "#privacy" },
-      { name: "Terms of Service", href: "#terms" }
-    ]
+  {
+    number: "I",
+    season: "Summer 2025",
+    theme: "Beginnings",
+    cover: {
+      src: "/images/gallery-02.jpg",
+      alt: "Issue One cover — a designer mid-presentation in a sunlit room.",
+    },
   },
+];
 
-  metadata: {
-    title: `${business.name} — ${business.tagline}`,
-    description: "Build beautiful, modern web landing pages instantly using our production-grade template starter, featuring Tailwind CSS v4 and Next.js App Router.",
-    ogImage: "/opengraph-image"
-  }
+export const contributors: Contributor[] = [
+  {
+    slug: "elena-soto",
+    name: "Elena Soto",
+    role: "Editor-in-Chief",
+    city: "New York",
+    bio: "Founded Lumen after fifteen years editing design pages at larger magazines. Believes the long sentence is making a quiet comeback.",
+    longBio: [
+      "Elena Soto founded Lumen in 2024 after fifteen years editing the design pages of larger magazines — the kind printed on glossy stock and stacked in dentist offices. Lumen, by deliberate contrast, is matte, mailed, and small.",
+      "The editorial position is straightforward: cover the practitioners whose work resists trend cycles, and give every story the space it needs. Issues run twice the length of most peers and arrive twice as slowly. Subscribers, so far, do not seem to mind.",
+      "Outside the journal, Elena teaches a single seminar each spring on long-form criticism, and keeps a small studio of three on Lafayette Street.",
+    ],
+    selectedWork: [
+      { title: "Issue Four — Restraint", venue: "Lumen Journal", year: "2026" },
+      { title: "The Long Sentence (essay)", venue: "Are.na Annual", year: "2025" },
+      { title: "Editing Slowness (lecture)", venue: "Cooper Union", year: "2024" },
+    ],
+    image: {
+      src: "/images/gallery-02.jpg",
+      alt: "Elena Soto mid-presentation in a sunlit editorial studio.",
+    },
+  },
+  {
+    slug: "marcus-okafor",
+    name: "Marcus Okafor",
+    role: "Senior Writer",
+    city: "London",
+    bio: "Writes long-form profiles of practitioners working at the edge of architecture and craft. Three pieces published per year, never more.",
+    longBio: [
+      "Marcus Okafor writes long-form profiles for Lumen — typically two to three pieces per year, each researched over several months and reported in person from the practitioner's studio.",
+      "Prior to Lumen, Marcus covered architecture for a London weekly and contributed essays to a number of small-circulation journals. The writing tends to circle craft: how a thing is made, how the making changes the maker, what is lost when either is rushed.",
+    ],
+    selectedWork: [
+      { title: "The Atelier of Quiet Things", venue: "Lumen Issue IV", year: "2026" },
+      { title: "On Slow Architecture", venue: "Disegno", year: "2024" },
+      { title: "A Year with the Stonecutter", venue: "Lumen Issue I", year: "2025" },
+    ],
+    image: {
+      src: "/images/gallery-01.jpg",
+      alt: "Marcus Okafor at work in a craftsperson's apron in a quiet studio.",
+    },
+  },
+  {
+    slug: "anya-ren",
+    name: "Anya Ren",
+    role: "Photo Director",
+    city: "Mexico City",
+    bio: "Directs Lumen's photography from a converted warehouse studio. Shoots only available light, on film, with one assistant.",
+    longBio: [
+      "Anya Ren directs photography for Lumen and shoots most of the issue covers personally. Available light only, medium-format film, one assistant, no client revisions — the constraints are part of the work.",
+      "Before joining Lumen, Anya spent eight years in commercial editorial in Mexico City and Los Angeles. The return to slow photography came for the same reason most contributors here return to slow things: the results, eventually, are better.",
+    ],
+    selectedWork: [
+      { title: "Covers I–IV", venue: "Lumen Journal", year: "2025–2026" },
+      { title: "Quiet Rooms (monograph)", venue: "Editorial RM", year: "2024" },
+      { title: "Light Notes", venue: "Aperture (online)", year: "2023" },
+    ],
+    image: {
+      src: "/images/gallery-03.jpg",
+      alt: "Anya Ren in a warmly lit studio reviewing prints on a laptop.",
+    },
+  },
+];
+
+export const subscribeContent = {
+  heading: "A quarterly journal, mailed slowly.",
+  body: "Four issues a year. Print, with a digital companion. No banner ads, no algorithm. Pick what arrives in your inbox between issues.",
+  cta: "Subscribe — $24 / issue",
+  successHeading: "You're in.",
+  successBody: "We'll write when there's something worth reading. Until then — go read a long thing.",
+};
+
+export const faqContent = {
+  heading: "On the journal",
+  items: [
+    {
+      question: "How often does Lumen publish?",
+      answer:
+        "Four print issues a year, mailed at the start of each season. Between issues, the desk publishes a short letter every other Friday, by email only.",
+    },
+    {
+      question: "Why so few stories per issue?",
+      answer:
+        "Each issue contains six to eight pieces, longer than most readers expect. We chose length over breadth from the first issue and have not regretted it.",
+    },
+    {
+      question: "Can I submit a pitch?",
+      answer:
+        "Yes — pitches go to editor@lumen.palmstreetweb.design. Expect a reply within four weeks, and a slow process from there. The journal commissions roughly twenty pieces a year.",
+    },
+    {
+      question: "Is there a digital edition?",
+      answer:
+        "Subscribers receive a digital companion to each issue — same writing, no print. Standalone digital subscriptions are available at a lower rate.",
+    },
+  ] as FaqItem[],
+};
+
+export const footerContent = {
+  copyright: `© ${new Date().getFullYear()} ${business.name} Journal. Printed in New York.`,
+  links: [
+    { name: "Submissions", href: "mailto:editor@lumen.palmstreetweb.design" },
+    { name: "Stockists", href: "#issues" },
+    { name: "Privacy", href: "#privacy" },
+  ] as NavLink[],
+};
+
+export const metadata = {
+  title: `${business.name} — ${business.tagline}`,
+  description:
+    "Lumen is an independent quarterly journal on the craft of design — long-form essays, slow profiles, and rigorously edited photography, mailed four times a year.",
+  ogImage: "/opengraph-image",
 };

@@ -2,15 +2,11 @@ import { ImageResponse } from "next/og";
 import { business } from "@/lib/business";
 
 export const alt = business.name;
-export const size = {
-  width: 1200,
-  height: 630,
-};
-
+export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image() {
-  const { accent, bg, ink, inkMuted, onAccent } = business.brand;
+  const { accent, bg, ink, inkMuted } = business.brand;
 
   return new ImageResponse(
     (
@@ -20,59 +16,95 @@ export default async function Image() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "row",
-          fontFamily: "sans-serif",
+          fontFamily: "serif",
+          position: "relative",
         }}
       >
+        {/* Left — large serif L */}
         <div
           style={{
-            width: "40%",
-            background: accent,
+            width: "42%",
+            background: ink,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: onAccent,
-            fontSize: 200,
-            fontWeight: "bold",
-            letterSpacing: "-0.05em",
+            color: bg,
+            position: "relative",
           }}
         >
-          {business.name.charAt(0) || "S"}
+          <span style={{ fontSize: 360, lineHeight: 1, letterSpacing: -16, fontWeight: 400 }}>
+            L
+          </span>
+          <span
+            style={{
+              position: "absolute",
+              top: "30%",
+              right: "20%",
+              width: 36,
+              height: 36,
+              borderRadius: "50%",
+              background: accent,
+            }}
+          />
         </div>
+
+        {/* Right — copy */}
         <div
           style={{
-            width: "60%",
+            width: "58%",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            padding: "60px",
+            padding: 64,
             color: ink,
           }}
         >
           <div
             style={{
-              fontSize: 28,
-              fontWeight: "bold",
-              letterSpacing: "0.18em",
+              fontFamily: "monospace",
+              fontSize: 16,
+              letterSpacing: 4,
               textTransform: "uppercase",
               color: accent,
-              marginBottom: 24,
+              marginBottom: 28,
             }}
           >
-            {business.name}
+            ● Issue Four · Spring 2026
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", marginBottom: 28 }}>
+            <div
+              style={{
+                fontSize: 76,
+                lineHeight: 1.02,
+                fontWeight: 400,
+                letterSpacing: -2,
+                color: ink,
+              }}
+            >
+              On the discipline of
+            </div>
+            <div
+              style={{
+                fontSize: 76,
+                lineHeight: 1.02,
+                fontWeight: 300,
+                fontStyle: "italic",
+                letterSpacing: -2,
+                color: accent,
+              }}
+            >
+              leaving the room early.
+            </div>
           </div>
           <div
             style={{
-              fontSize: 52,
-              fontWeight: "bold",
-              lineHeight: 1.15,
-              marginBottom: 28,
-              color: ink,
+              fontFamily: "monospace",
+              fontSize: 14,
+              letterSpacing: 3,
+              textTransform: "uppercase",
+              color: inkMuted,
             }}
           >
-            {business.tagline}
-          </div>
-          <div style={{ fontSize: 22, color: inkMuted, display: "flex" }}>
             {new URL(business.url).hostname}
           </div>
         </div>
