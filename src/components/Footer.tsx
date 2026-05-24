@@ -66,7 +66,7 @@ export default function Footer() {
         <p className="font-sans text-xs text-ink-muted">
           {copyright}
         </p>
-        <div className="flex space-x-6">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           {links.map((link) => (
             <a
               key={link.name}
@@ -76,6 +76,16 @@ export default function Footer() {
               {link.name}
             </a>
           ))}
+          <a
+            href={`https://palmstreetweb.design?utm_source=${encodeURIComponent(
+              business.name.toLowerCase().replace(/\s+/g, "-")
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-sans text-xs text-ink-muted hover:text-accent transition-colors"
+          >
+            Website by Palm Street Web ↗
+          </a>
         </div>
       </div>
     </footer>
